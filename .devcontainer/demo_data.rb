@@ -67,9 +67,11 @@ Time.use_zone(unit.time_zone) do
   }
   signups.each do |member, shifts|
     rsvp = fundraiser.event_rsvps.find_or_initialize_by(unit_membership: member)
-    rsvp.update!(respondent: member, response: "accepted", event_shift_ids: shifts.map(&:id))
+    # The admin answers for everyone: a youth answering for themselves stays pending until a
+    # parent approves, and pending sign-ups don't count toward a slot's minimum.
+    rsvp.update!(respondent: membership, response: "accepted", event_shift_ids: shifts.map(&:id))
   end
-  puts "Popcorn Fundraiser: 8-11 is fully staffed, 11-3 needs 1 adult + 1 youth, 3-5 needs 1 adult + 2 youth."
+  puts "Popcorn Fundraiser: 8-11 is fully staffed, 11-3 needs 1 adult, 3-5 needs 1 adult + 1 youth."
 end
 
 # --- Draft markers demo: one draft event so the DRAFT badge shows in the agenda and calendar ----
