@@ -2,6 +2,11 @@
 # Starts Scoutplan on port 3000 plus the background worker that sends email.
 cd /workspaces/scoutplan
 source .devcontainer/env.sh
+# Catch up after a "git pull": new database columns, styles and demo data.
+bin/rails db:prepare
+RAILS_ENV=test bin/rails db:prepare
+bin/rails tailwindcss:build
+bin/rails runner .devcontainer/demo_data.rb
 bin/jobs &
 JOBS_PID=$!
 ruby .devcontainer/forward_port.rb 1080 mailcatcher 1080 &

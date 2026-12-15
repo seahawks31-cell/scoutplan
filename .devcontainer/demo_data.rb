@@ -82,3 +82,19 @@ Time.use_zone(unit.time_zone) do
                         status: "draft", event_category: category)
   end
 end
+
+# --- Who's Going demo: turned on, so the Popcorn Fundraiser shows who's going -----------------
+# (Turn it off or on again under Settings > Policies.)
+unit.update!(show_attendees: true)
+
+# --- Tags demo: patrols as tags, so the Members page can filter and group by them -------------
+{ "Eagle Patrol" => %w[alex.rivera riley.chen], "Hawk Patrol" => %w[max.lee ben.novak] }.each do |patrol, emails|
+  emails.each do |email|
+    member = unit.unit_memberships.joins(:user).find_by(users: { email: "#{email}@example.com" })
+    next unless member
+
+    member.tag_list.add(patrol)
+    member.save!
+  end
+end
+puts "Who's Going is on, and the four demo scouts are tagged Eagle Patrol or Hawk Patrol."
