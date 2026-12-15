@@ -12,3 +12,10 @@ ActionCable.logger.enabled = true
 import "channels"
 
 FontAwesome.config.mutateApproach = 'sync'
+
+// Lets browsers offer "Install app" / "Add to Home Screen". See ServiceWorkerController.
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/service-worker.js", { scope: "/" }).catch(() => {});
+  });
+}
