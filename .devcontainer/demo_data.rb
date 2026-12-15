@@ -97,4 +97,5 @@ unit.update!(show_attendees: true)
     member.save!
   end
 end
+unit.save_member_tag_names!(unit.saved_member_tag_names | ["Eagle Patrol", "Hawk Patrol", "Wolf Patrol"])
 puts "Who's Going is on, and the four demo scouts are tagged Eagle Patrol or Hawk Patrol."
