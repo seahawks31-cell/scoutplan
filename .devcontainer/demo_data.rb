@@ -71,3 +71,12 @@ Time.use_zone(unit.time_zone) do
   end
   puts "Popcorn Fundraiser: 8-11 is fully staffed, 11-3 needs 1 adult + 1 youth, 3-5 needs 1 adult + 2 youth."
 end
+
+# --- Draft markers demo: one draft event so the DRAFT badge shows in the agenda and calendar ----
+Time.use_zone(unit.time_zone) do
+  unless unit.events.exists?(title: "Klondike Derby (planning)")
+    starts = (Time.zone.today + 9.days).in_time_zone.change(hour: 9)
+    unit.events.create!(title: "Klondike Derby (planning)", starts_at: starts, ends_at: starts + 6.hours,
+                        status: "draft", event_category: category)
+  end
+end
