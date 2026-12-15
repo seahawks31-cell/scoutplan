@@ -1,6 +1,7 @@
 # Demo troop for trying Scoutplan in a codespace. Safe to run more than once.
 Flipper.enable(:deliver_email)
 Flipper.enable(:digest)
+Flipper.enable(:messages) # Messages in the top menu (emails land in the test inbox, port 1080)
 
 unit = Unit.find_by(name: "Demo Troop") ||
        Unit.create!(name: "Demo Troop", location: "Chicago, IL", email: "demo-troop@example.com")
